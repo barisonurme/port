@@ -173,12 +173,17 @@ export function StickyProjectParallax({ CARDS, scroller, onActiveChange, activeL
       // (blur → sharp) when you return to the top.
       const cue = cueRef.current;
       if (cue) {
+        // overwrite: the delayed pop-in intro (below) can still be running when
+        // a scroll fires this early — without it, whichever tween happens to
+        // render its last frame later wins, and a scroll-out can lose to the
+        // intro and leave the cue stuck visible.
         gsap.to(cue, {
           autoAlpha: atTop ? 1 : 0,
           filter: atTop ? "blur(0px)" : "blur(10px)",
           y: atTop ? 0 : 8,
           duration: 0.5,
           ease: "power2.out",
+          overwrite: true,
         });
       }
     };

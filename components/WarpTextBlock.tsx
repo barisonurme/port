@@ -20,6 +20,14 @@ export interface WarpTextBlockProps extends Omit<WarpTextProps, 'text' | 'style'
    */
   height?: string;
   stackedHeight?: string;
+  /**
+   * Extra canvas above and below the box, taken back with negative margins so
+   * layout doesn't move. The lens and ripples are sized against the canvas
+   * height, so a tight one-line band squashes them; bleed gives them room.
+   * Siblings that overlap the bleed need `relative` to stay clickable.
+   */
+  bleed?: string;
+  stackedBleed?: string;
   /** Classes for the sizing wrapper, not the canvas. */
   className?: string;
   style?: CSSProperties;
@@ -35,6 +43,8 @@ export default function WarpTextBlock({
   stackQuery = '(max-width: 1023px)',
   height = 'clamp(1rem, 13vh, 9rem)',
   stackedHeight = 'clamp(5.5rem, 22vw, 16.7rem)',
+  bleed = '0px',
+  stackedBleed = bleed,
   className = 'flex w-full max-w-6xl',
   style,
   ...warpProps
@@ -54,9 +64,18 @@ export default function WarpTextBlock({
   }, [stackQuery, stackedText]);
 
   const isStacked = stacked && Boolean(stackedText);
+  const boxHeight = isStacked ? stackedHeight : height;
+  const boxBleed = isStacked ? stackedBleed : bleed;
 
   return (
-    <div className={className} style={{ height: isStacked ? stackedHeight : height, ...style }}>
+    <div
+      className={className}
+      style={{
+        height: `calc(${boxHeight} + 2 * ${boxBleed})`,
+        marginBlock: `calc(-1 * ${boxBleed})`,
+        ...style
+      }}
+    >
       <WarpText
         {...warpProps}
         text={isStacked ? (stackedText as string) : text}

@@ -113,22 +113,24 @@ export default function HeroText() {
         {/* Each height tracks the font it has to hold: stacked is 2 lines x
             0.9 line-height / 0.78 against the same vw as the font, wide is one
             line against vh so short widescreens don't hand the hero a band of
-            empty canvas. Undersize the stacked box and the fit pass answers by
-            shrinking the type — that is how the phone headline ended up
-            smaller than the tagline under it. */}
+            empty canvas. The bleed adds canvas above and below (negative
+            margins keep the layout) so the lens has the headroom it has in the
+            React Bits demo. The fontSize caps (11.25vh / 9.5vw) hold the type at
+            the size those bands used to fit it to, so the bleed only adds room
+            and doesn't make the text bigger.
+
+            Keyed on the loader so the warp's intro reveal plays as the cover
+            wipes away instead of behind it. */}
         <WarpTextBlock
+          key={initialLoading ? 'loading' : 'ready'}
           text="Building Scalable Software"
           stackedText={'Building Scalable\nSoftware'}
           height="clamp(1rem, 13vh, 9rem)"
           stackedHeight="clamp(5.5rem, 22vw, 16.7rem)"
-          warpStrength={2.5}
-          warpScale={7}
-          speed={1}
-          pointerInfluence={1.5}
-          pointerStrength={1.5}
-          refraction={0.058}
-          ripple
-          fontSize="clamp(2.25rem, 12vw, 7.25rem)"
+          bleed="clamp(2rem, 7vh, 5rem)"
+          stackedBleed="clamp(1.5rem, 8vw, 3.5rem)"
+          color="#f8f5ff"
+          fontSize="min(clamp(2.25rem, 12vw, 7.25rem), 11.25vh, 9.5vw)"
           fontWeight={600}
           letterSpacing="-0.06em"
           lineHeight={0.9}
@@ -137,11 +139,11 @@ export default function HeroText() {
         {/* Reads as one sentence continuing out of the headline above, so the
             lowercase start and the missing period are deliberate: the thought
             closes on "end to end", not here. */}
-        <p className="-mt-4 text-lg! sm:text-xl! text-white/50 [text-shadow:0_2px_16px_rgba(0,0,0,0.65)] font-mono">
+        <p className="relative -mt-4 text-lg! sm:text-xl! text-white/50 [text-shadow:0_2px_16px_rgba(0,0,0,0.65)] font-mono">
           That Actually Clean, Functional and Maintainable from End to End
         </p>
 
-        <div className="flex gap-4 mt-4">
+        <div className="relative flex gap-4 mt-4">
           <SlideButton
             icon={false}
             onClick={() => {
