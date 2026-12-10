@@ -25,7 +25,7 @@ export type CVLanguage = {
 
 export const cv = {
     name: "Baris Onurme,",
-    role: "Full-Stack Developer",
+    role: "Software Developer",
     intro: [
         "I started my career as a Graphic Designer in 2015 and have built a design background creating visual identities for different platforms, as well as producing both digital and printed designs. After studying graphic design in the Czech Republic for one year, I worked for five years at one of Turkey's leading tourism e-commerce platforms, where I created UI designs, printed materials, and motion graphics.",
         "In 2022, I shifted toward Front-End development by combining my design background with my passion for writing clean code and creating strong user experiences. Currently, I develop sustainable, scalable, and user-focused interfaces using modern JavaScript frameworks. Thanks to my graphic design background, I actively integrate user experience and interface design principles into the development process.",
